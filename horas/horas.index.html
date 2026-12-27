@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Controle local de horas extras por funcionário, com histórico e exportação CSV.">
+<title>Registro de Horas Extras</title>
+<link rel="stylesheet" href="horas.css">
+<script src="horas.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <p class="titulo-eyebrow">Controle Horas extra</p>
+      <h1>Registro de horas extras</h1>
+    </div>
+    <div class="stamp-card">
+      <p class="label">Total no mês</p>
+      <p class="valor" id="totalGeral">0h00</p>
+    </div>
+  </header>
+
+  <div class="card" id="cardFormulario">
+    <h2>Novo registro</h2>
+    <form id="formHoras">
+      <div class="campo">
+        <label for="nome">Funcionário</label>
+        <input type="text" id="nome" placeholder="Ex: Maria Souza" required maxlength="80">
+      </div>
+      <div class="campo">
+        <label for="data">Data</label>
+        <input type="date" id="data" required>
+      </div>
+      <div class="campo">
+        <label for="inicio">Início</label>
+        <input type="time" id="inicio" required>
+      </div>
+      <div class="campo">
+        <label for="fim">Fim</label>
+        <input type="time" id="fim" required>
+      </div>
+      <div class="campo full">
+        <label for="motivo">Motivo</label>
+        <input type="text" id="motivo" placeholder="Ex: fechamento mensal, cobertura de turno..." maxlength="140">
+      </div>
+
+      <div class="horas-preview">
+        <span>Horas extras calculadas</span>
+        <strong id="previewHoras">0h00</strong>
+      </div>
+
+      <div class="erro" id="mensagemErro" role="alert"></div>
+
+      <div class="linha-botoes">
+        <button type="submit" id="btnSalvar">Registrar horas extras</button>
+        <button type="button" class="btn-cancelar" id="btnCancelar" hidden>Cancelar edição</button>
+      </div>
+    </form>
+    </div>
+
+  <div class="card">
+    <h2>Total por funcionário</h2>
+    <div class="resumo-grid" id="resumoFuncionarios">
+      <p class="vazio">Nenhum registro ainda.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="barra-tabela">
+      <h2 class="titulo-tabela">Histórico de registros</h2>
+      <button type="button" class="btn-secundario" id="btnExportar">Exportar CSV</button>
+    </div>
+
+    <div class="filtros">
+      <div class="campo">
+        <label for="filtroFuncionario">Filtrar funcionário</label>
+        <select id="filtroFuncionario">
+          <option value="">Todos</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="filtroMes">Filtrar mês</label>
+        <select id="filtroMes">
+          <option value="">Todos</option>
+        </select>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Funcionário</th>
+          <th>Data</th>
+          <th>Horário</th>
+          <th>Horas</th>
+          <th>Motivo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="corpoTabela">
+        <tr><td colspan="6" class="vazio">Nenhum registro cadastrado.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="nota">
+    Os registros ficam salvos somente neste navegador, neste dispositivo.
+  </footer>
+
+</div>
+
+<script src="horas.js" defer></script>
+</body>
+</html>
