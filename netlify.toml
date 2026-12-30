@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Plain HTML/CSS/JS site: no dependencies and no build command.
+[build]
+  publish = "horas"
+
+# The page is named horas.index.html, so "/" needs to be pointed at it.
+[[redirects]]
+  from = "/"
+  to = "/horas.index.html"
+  status = 200
